@@ -81,8 +81,8 @@
         };
 
         // Positional Homerow mods for shift
-        // Use faster tapping term and disable some features that may
-        // cause false negatives.
+        // Faster tapping term and no require-prior-idle, so capitals work
+        // mid-burst; positional + hold-trigger-on-release still guard rolls.
 
         hm_shift_l: hm_shift_l {
             compatible = "zmk,behavior-hold-tap";
@@ -92,7 +92,6 @@
             flavor = "balanced";
             tapping-term-ms = <HM_TAPPING_TERM_FAST>;
             quick-tap-ms = <175>;
-            require-prior-idle-ms = <HM_PRIOR_IDLE>;
             hold-trigger-key-positions = <KEYS_R KEYS_T>;
             hold-trigger-on-release;
         };
@@ -105,7 +104,6 @@
             flavor = "balanced";
             tapping-term-ms = <HM_TAPPING_TERM_FAST>;
             quick-tap-ms = <175>;
-            require-prior-idle-ms = <HM_PRIOR_IDLE>;
             hold-trigger-key-positions = <KEYS_L KEYS_T>;
 
             // for quick tapping; shift+~
